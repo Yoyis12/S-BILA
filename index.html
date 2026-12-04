@@ -7,11 +7,13 @@
   <style>
     :root {
       --verde-oscuro: #1f4d36;
-      --verde-claro: #2e6f4e;
-      --fondo: #f4f8f5;
-      --tarjeta: #ffffff;
+      --verde-medio: #2e6f4e;
+      --verde-claro: #e9f5ee;
       --texto: #1e2923;
-      --borde: #dce8e0;
+      --muted: #52635a;
+      --borde: #cfe3d8;
+      --fondo: #f7fbf9;
+      --blanco: #ffffff;
     }
 
     * {
@@ -21,94 +23,146 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--fondo);
       color: var(--texto);
       line-height: 1.6;
     }
 
     header {
-      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-claro));
-      color: #ffffff;
-      padding: 2.5rem 1.5rem;
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-medio));
+      color: var(--blanco);
+      padding: 2.5rem 1.25rem;
       text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
     }
 
     header p {
       font-style: italic;
       opacity: 0.92;
-      margin-top: 0.4rem;
+      font-size: 1.05rem;
     }
 
     main {
       max-width: 860px;
-      margin: 2rem auto;
+      margin: -1.25rem auto 2.5rem;
       padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 14px rgba(31, 77, 54, 0.06);
     }
 
     .tabs {
       display: flex;
       gap: 0.5rem;
-      margin-bottom: 1.2rem;
       flex-wrap: wrap;
+      margin-bottom: 1rem;
     }
 
     .tab-btn {
-      padding: 0.65rem 1.1rem;
       border: 1px solid var(--borde);
-      background-color: var(--tarjeta);
+      background: var(--verde-claro);
       color: var(--verde-oscuro);
-      font-weight: bold;
+      padding: 0.55rem 1rem;
       border-radius: 8px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .tab-btn.activa {
-      background-color: var(--verde-oscuro);
-      color: #ffffff;
+    .tab-btn.active {
+      background: var(--verde-oscuro);
+      color: var(--blanco);
       border-color: var(--verde-oscuro);
     }
 
-    .panel {
+    .tab-panel {
       display: none;
-      background-color: var(--tarjeta);
-      border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 1.5rem;
     }
 
-    .panel.activa {
+    .tab-panel.active {
       display: block;
     }
 
     h2 {
       color: var(--verde-oscuro);
-      margin-bottom: 0.8rem;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
     }
 
     ul {
-      padding-left: 1.3rem;
-      margin-top: 0.5rem;
+      padding-left: 1.25rem;
     }
 
     li {
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
     }
 
-    .foto-sabila {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
+    .imagen-box {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .imagen-box img {
+      max-width: 100%;
+      width: 360px;
+      height: auto;
       border-radius: 10px;
-      margin-bottom: 1rem;
-      background-color: #e6f0ea;
+      border: 1px solid var(--borde);
+    }
+
+    .nota {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .calc-grid {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    input[type="number"] {
+      width: 110px;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button.calc-btn {
+      background: var(--verde-medio);
+      color: var(--blanco);
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .resultado-texto {
+      margin-top: 0.9rem;
+      color: var(--texto);
+      font-size: 1rem;
     }
 
     footer {
       text-align: center;
-      padding: 2rem 1rem;
+      color: var(--muted);
       font-size: 0.9rem;
-      color: #4b5d53;
+      padding-bottom: 2rem;
     }
   </style>
 </head>
@@ -119,61 +173,95 @@
   </header>
 
   <main>
-    <div class="tabs">
-      <button class="tab-btn activa" onclick="mostrarTab('general', this)">Información general</button>
-      <button class="tab-btn" onclick="mostrarTab('cuidados', this)">Cuidados</button>
-      <button class="tab-btn" onclick="mostrarTab('usos', this)">Usos comunes</button>
-    </div>
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="botanica">Botánica</button>
+        <button class="tab-btn" data-tab="cuidados">Cuidados</button>
+        <button class="tab-btn" data-tab="usos">Usos comunes</button>
+      </div>
 
-    <section id="general" class="panel activa">
-      <h2>Descripción botánica</h2>
-      <!-- Sube una imagen llamada sabila.jpg a la raíz de tu repositorio para mostrarla -->
-      <img src="sabila.jpg" alt="Planta de sábila" class="foto-sabila" />
-      <p>
-        La sábila es una planta suculenta perenne con hojas gruesas, carnosas y alargadas,
-        dispuestas en roseta y con bordes con pequeños dientes. En su interior contiene un gel
-        transparente rico en agua y compuestos vegetales.
-      </p>
-      <ul>
-        <li><strong>Nombre común:</strong> Sábila, aloe</li>
-        <li><strong>Nombre científico:</strong> <em>Aloe vera</em></li>
-        <li><strong>Tipo de planta:</strong> Suculenta perenne</li>
-      </ul>
+      <div id="botanica" class="tab-panel active">
+        <h2>Características generales</h2>
+        <ul>
+          <li><strong>Tipo de planta:</strong> Suculenta perenne sin tallo aparente o con tallo muy corto.</li>
+          <li><strong>Hojas:</strong> Gruesas, carnosas, dispuestas en roseta, con bordes con pequeños dientes claros.</li>
+          <li><strong>Interior:</strong> Contiene un gel transparente y acuoso rodeado por una capa amarillenta (acíbar).</li>
+          <li><strong>Floración:</strong> Produce un escapo floral erguido con flores tubulares amarillas o rojizas.</li>
+        </ul>
+
+        <div class="imagen-box">
+          <img src="sabila.jpg" alt="Planta de sábila o aloe vera" />
+          <p class="nota">Sube una imagen llamada sabila.jpg a la raíz de tu repositorio para mostrarla aquí.</p>
+        </div>
+      </div>
+
+      <div id="cuidados" class="tab-panel">
+        <h2>Cuidados básicos</h2>
+        <ul>
+          <li><strong>Luz:</strong> Prefiere sol directo o mucha luz brillante; si estaba a la sombra, acostúmbrala poco a poco.</li>
+          <li><strong>Riego:</strong> Moderado y espaciado; deja secar bien el sustrato entre riegos para evitar pudrición de raíces.</li>
+          <li><strong>Sustrato:</strong> Ligero y con muy buen drenaje (mezcla para suculentas, tierra con tepojal o arena gruesa).</li>
+          <li><strong>Temperatura:</strong> Tolera bien el calor; protégela de heladas fuertes y frío extremo.</li>
+        </ul>
+      </div>
+
+      <div id="usos" class="tab-panel">
+        <h2>Usos tradicionales y precauciones</h2>
+        <ul>
+          <li><strong>Uso externo:</strong> El gel transparente se emplea comúnmente para refrescar la piel tras el sol o pequeñas irritaciones leves.</li>
+          <li><strong>Higiene de la hoja:</strong> Al cortar una penca, déjala escurrir en posición vertical para drenar el líquido amarillo antes de usar el gel.</li>
+          <li><strong>Precaución:</strong> Si buscas un uso medicinal o interno, consulta primero con un profesional de la salud.</li>
+        </ul>
+      </div>
     </section>
 
-    <section id="cuidados" class="panel">
-      <h2>Cuidados básicos</h2>
-      <ul>
-        <li><strong>Luz:</strong> Prefiere sol directo o mucha luz natural brillante.</li>
-        <li><strong>Riego:</strong> Moderado; deja que el sustrato se seque bien entre riegos para evitar pudrición.</li>
-        <li><strong>Suelo:</strong> Ligero y con muy buen drenaje (mezcla para cactus o tierra con arena/tepetate).</li>
-        <li><strong>Temperatura:</strong> Tolera bien el calor; protégela de heladas fuertes y frío extremo.</li>
-      </ul>
-    </section>
-
-    <section id="usos" class="panel">
-      <h2>Usos comunes</h2>
-      <p>
-        Tradicionalmente su gel se emplea en productos cosméticos y de cuidado externo para
-        hidratar y refrescar la piel. También se cultiva como planta ornamental y de colección.
-      </p>
+    <section class="card">
+      <h2>Estimador rápido de gel por hoja</h2>
+      <p>Calcula un aproximado de gel fresco disponible según el número de hojas medianas a cosechar:</p>
+      <div class="calc-grid">
+        <label for="hojas">Número de hojas:</label>
+        <input type="number" id="hojas" min="1" max="20" value="2" />
+        <button type="button" class="calc-btn" onclick="calcularGel()">Calcular</button>
+      </div>
+      <p id="resultadoGel" class="resultado-texto">2 hojas medianas rinden aproximadamente 50 gramos (unos 3.3 cucharadas) de gel fresco.</p>
     </section>
   </main>
 
   <footer>
-    Proyecto botánico en HTML para GitHub Pages
+    Proyecto web educativo sobre la sábila • Publicado en GitHub Pages
   </footer>
 
   <script>
-    function mostrarTab(idTab, boton) {
-      const paneles = document.querySelectorAll('.panel');
-      const botones = document.querySelectorAll('.tab-btn');
+    const botones = document.querySelectorAll(".tab-btn");
+    const paneles = document.querySelectorAll(".tab-panel");
 
-      paneles.forEach(panel => panel.classList.remove('activa'));
-      botones.forEach(btn => btn.classList.remove('activa'));
+    botones.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const objetivo = boton.dataset.tab;
 
-      document.getElementById(idTab).classList.add('activa');
-      boton.classList.add('activa');
+        botones.forEach((b) => b.classList.remove("active"));
+        paneles.forEach((p) => p.classList.remove("active"));
+
+        boton.classList.add("active");
+        document.getElementById(objetivo).classList.add("active");
+      });
+    });
+
+    function calcularGel() {
+      const input = document.getElementById("hojas");
+      const salida = document.getElementById("resultadoGel");
+      let cantidad = parseInt(input.value, 10);
+
+      if (isNaN(cantidad) || cantidad < 1) {
+        cantidad = 1;
+        input.value = 1;
+      }
+
+      const gramos = cantidad * 25;
+      const cucharadas = (gramos / 15).toFixed(1);
+      const verbo = cantidad === 1 ? "hoja mediana rinde" : "hojas medianas rinden";
+
+      salida.textContent = `${cantidad} ${verbo} aproximadamente ${gramos} gramos (unas ${cucharadas} cucharadas) de gel fresco.`;
     }
   </script>
 </body>
