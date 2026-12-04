@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sábila (Aloe vera) — Ficha Botánica</title>
+  <style>
+    :root {
+      --verde-oscuro: #1f4d36;
+      --verde-claro: #2e6f4e;
+      --fondo: #f4f8f5;
+      --tarjeta: #ffffff;
+      --texto: #1e2923;
+      --borde: #dce8e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--verde-oscuro), var(--verde-claro));
+      color: #ffffff;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header p {
+      font-style: italic;
+      opacity: 0.92;
+      margin-top: 0.4rem;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1.1rem;
+      border: 1px solid var(--borde);
+      background-color: var(--tarjeta);
+      color: var(--verde-oscuro);
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.activa {
+      background-color: var(--verde-oscuro);
+      color: #ffffff;
+      border-color: var(--verde-oscuro);
+    }
+
+    .panel {
+      display: none;
+      background-color: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .panel.activa {
+      display: block;
+    }
+
+    h2 {
+      color: var(--verde-oscuro);
+      margin-bottom: 0.8rem;
+    }
+
+    ul {
+      padding-left: 1.3rem;
+      margin-top: 0.5rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .foto-sabila {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      background-color: #e6f0ea;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+      color: #4b5d53;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sábila</h1>
+    <p>Aloe vera (L.) Burm. f. — Familia Asphodelaceae</p>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn activa" onclick="mostrarTab('general', this)">Información general</button>
+      <button class="tab-btn" onclick="mostrarTab('cuidados', this)">Cuidados</button>
+      <button class="tab-btn" onclick="mostrarTab('usos', this)">Usos comunes</button>
+    </div>
+
+    <section id="general" class="panel activa">
+      <h2>Descripción botánica</h2>
+      <!-- Sube una imagen llamada sabila.jpg a la raíz de tu repositorio para mostrarla -->
+      <img src="sabila.jpg" alt="Planta de sábila" class="foto-sabila" />
+      <p>
+        La sábila es una planta suculenta perenne con hojas gruesas, carnosas y alargadas,
+        dispuestas en roseta y con bordes con pequeños dientes. En su interior contiene un gel
+        transparente rico en agua y compuestos vegetales.
+      </p>
+      <ul>
+        <li><strong>Nombre común:</strong> Sábila, aloe</li>
+        <li><strong>Nombre científico:</strong> <em>Aloe vera</em></li>
+        <li><strong>Tipo de planta:</strong> Suculenta perenne</li>
+      </ul>
+    </section>
+
+    <section id="cuidados" class="panel">
+      <h2>Cuidados básicos</h2>
+      <ul>
+        <li><strong>Luz:</strong> Prefiere sol directo o mucha luz natural brillante.</li>
+        <li><strong>Riego:</strong> Moderado; deja que el sustrato se seque bien entre riegos para evitar pudrición.</li>
+        <li><strong>Suelo:</strong> Ligero y con muy buen drenaje (mezcla para cactus o tierra con arena/tepetate).</li>
+        <li><strong>Temperatura:</strong> Tolera bien el calor; protégela de heladas fuertes y frío extremo.</li>
+      </ul>
+    </section>
+
+    <section id="usos" class="panel">
+      <h2>Usos comunes</h2>
+      <p>
+        Tradicionalmente su gel se emplea en productos cosméticos y de cuidado externo para
+        hidratar y refrescar la piel. También se cultiva como planta ornamental y de colección.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Proyecto botánico en HTML para GitHub Pages
+  </footer>
+
+  <script>
+    function mostrarTab(idTab, boton) {
+      const paneles = document.querySelectorAll('.panel');
+      const botones = document.querySelectorAll('.tab-btn');
+
+      paneles.forEach(panel => panel.classList.remove('activa'));
+      botones.forEach(btn => btn.classList.remove('activa'));
+
+      document.getElementById(idTab).classList.add('activa');
+      boton.classList.add('activa');
+    }
+  </script>
+</body>
+</html>
